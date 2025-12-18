@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-neutral-darkGray;
+  }
+  
+  body {
+    @apply bg-primary-black text-neutral-offWhite;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-red {
+    background: linear-gradient(135deg, #C1121F 0%, #8B0000 100%);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(193, 18, 31, 0.3);
+  }
+
+  .minimal-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .minimal-scrollbar::-webkit-scrollbar-track {
+    background: #1A1A1A;
+  }
+
+  .minimal-scrollbar::-webkit-scrollbar-thumb {
+    background: #C1121F;
+    border-radius: 3px;
+  }
+
+  .minimal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #9B0F18;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-crimson hover:bg-accent-darkCrimson text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:glow-red;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-accent-crimson text-accent-crimson hover:bg-accent-crimson hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-neutral-darkGray border border-neutral-mediumGray/20 rounded-xl p-6 transition-all duration-200 hover:border-accent-crimson/40;
+  }
+
+  .input-field {
+    @apply bg-neutral-darkGray border border-neutral-mediumGray/30 rounded-lg px-4 py-3 text-neutral-offWhite placeholder:text-neutral-mediumGray focus:outline-none focus:border-accent-crimson transition-all duration-200;
+  }
+
+  .dashboard-header {
+    @apply text-4xl font-bold mb-2 text-neutral-offWhite;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold mb-4 text-neutral-offWhite;
+  }
+
+  .metric-card {
+    @apply card flex flex-col justify-between hover:scale-[1.02] cursor-default;
+  }
+
+  .status-badge-high {
+    @apply bg-status-high/20 text-status-high px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-badge-medium {
+    @apply bg-status-medium/20 text-status-medium px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-badge-low {
+    @apply bg-status-low/20 text-status-low px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Legacy class aliases for backward compatibility */
+  .bg-dark-lighter {
+    @apply bg-neutral-darkGray;
+  }
+}
